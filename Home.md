@@ -5,21 +5,22 @@ A Symfony bundle to rewrite URLs for applications behind reverse proxies
 [![Total Downloads](https://poser.pugx.org/phpmentors/proxy-url-rewrite-bundle/downloads.png)](https://packagist.org/packages/phpmentors/proxy-url-rewrite-bundle)
 [![Latest Stable Version](https://poser.pugx.org/phpmentors/proxy-url-rewrite-bundle/v/stable.png)](https://packagist.org/packages/phpmentors/proxy-url-rewrite-bundle)
 [![Latest Unstable Version](https://poser.pugx.org/phpmentors/proxy-url-rewrite-bundle/v/unstable.png)](https://packagist.org/packages/phpmentors/proxy-url-rewrite-bundle)
-[![Build Status](https://travis-ci.org/phpmentors-jp/proxy-url-rewrite-bundle.svg?branch=1.0)](https://travis-ci.org/phpmentors-jp/proxy-url-rewrite-bundle)
+[![Build Status](https://travis-ci.org/phpmentors-jp/proxy-url-rewrite-bundle.svg?branch=1.1)](https://travis-ci.org/phpmentors-jp/proxy-url-rewrite-bundle)
 
 ## Features
 
 * URL rewriting for [Controller::generateUrl()](http://symfony.com/doc/current/quick_tour/the_controller.html#redirecting-and-forwarding) in controllers
-* URL rewriting for [{{ asset('...') }}](http://symfony.com/doc/current/book/templating.html#linking-to-assets) in templates
+* URL rewriting for [{{ asset('...') }}](http://symfony.com/doc/current/book/templating.html#linking-to-assets) in Twig templates
 
 ## Requirements
 
-* PHP `5.3.3` or greater
-* [Symfony Config component](http://symfony.com/doc/current/components/config/index.html) `2.3.0` or greater
-* [Symfony DependencyInjection component](http://symfony.com/doc/current/components/dependency_injection/index.html) `2.3.0` or greater
-* Symfony FrameworkBundle `2.3.0` or greater
-* [Symfony HttpKernel component](http://symfony.com/doc/current/components/http_kernel/introduction.html) `2.3.0` or greater
-* [Symfony Routing component](http://symfony.com/doc/current/components/routing/index.html) `2.3.0` or greater
+* PHP `5.3.9` or greater
+* [Domain Kata](https://packagist.org/packages/phpmentors/domain-kata) `1.4.0` or greater
+* [Symfony Config component](http://symfony.com/doc/current/components/config/index.html) `2.7.0` or greater
+* [Symfony DependencyInjection component](http://symfony.com/doc/current/components/dependency_injection/index.html) `2.7.0` or greater
+* Symfony FrameworkBundle `2.7.0` or greater
+* [Symfony HttpKernel component](http://symfony.com/doc/current/components/http_kernel/introduction.html) `2.7.0` or greater
+* [Symfony Routing component](http://symfony.com/doc/current/components/routing/index.htm)l `2.7.0` or greater
 
 ## Installation
 
@@ -27,8 +28,16 @@ A Symfony bundle to rewrite URLs for applications behind reverse proxies
 
 First, add the dependency to `phpmentors/proxy-url-rewrite-bundle` into your `composer.json` file as the following:
 
+Stable version:
+
 ```
-composer require phpmentors/proxy-url-rewrite-bundle "1.0.0"
+composer require phpmentors/proxy-url-rewrite-bundle "1.1.*"
+```
+
+Development version:
+
+```
+composer require phpmentors/proxy-url-rewrite-bundle "~1.2@dev"
 ```
 
 Second, add `PHPMentorsProxyURLRewriteBundle` into your bundles to register in `AppKernel::registerBundles()` as the following:
@@ -49,13 +58,15 @@ class AppKernel extends Kernel
 
 ## Configuration
 
-`app/config/config_prod.yml`:
+`app/config/config.yml`:
 
 ```yaml
 ...
 phpmentors_proxy_url_rewrite:
     proxy_urls:
-        "!^.*!": "/foo/bar"
+        foo_bar:
+            path: "!^.*!"
+            proxy_url: "/foo/bar"
 ```
 
 `app/config/config_dev.yml`:
@@ -88,7 +99,7 @@ If you find a bug or have a question, or want to request a feature, create an is
 
 ## Copyright
 
-Copyright (c) 2014 KUBO Atsuhiro, All rights reserved.
+Copyright (c) 2014-2015 KUBO Atsuhiro, All rights reserved.
 
 ## License
 

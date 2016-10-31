@@ -15,11 +15,11 @@ A Symfony bundle to rewrite URLs for applications behind reverse proxies
 
 * PHP `5.3.9` or greater
 * [Domain Kata](https://packagist.org/packages/phpmentors/domain-kata) `1.4.0` or greater
-* [Symfony Config component](http://symfony.com/doc/current/components/config/index.html) `2.7.0` or greater
-* [Symfony DependencyInjection component](http://symfony.com/doc/current/components/dependency_injection/index.html) `2.7.0` or greater
-* Symfony FrameworkBundle `2.7.0` or greater
-* [Symfony HttpKernel component](http://symfony.com/doc/current/components/http_kernel/introduction.html) `2.7.0` or greater
-* [Symfony Routing component](http://symfony.com/doc/current/components/routing/index.htm)l `2.7.0` or greater
+* [Symfony Config component](http://symfony.com/doc/current/components/config/index.html) `2.8.0` or greater
+* [Symfony DependencyInjection component](http://symfony.com/doc/current/components/dependency_injection/index.html) `2.8.0` or greater
+* Symfony FrameworkBundle `2.8.0` or greater
+* [Symfony HttpKernel component](http://symfony.com/doc/current/components/http_kernel/introduction.html) `2.8.0` or greater
+* [Symfony Routing component](http://symfony.com/doc/current/components/routing/index.htm)l `2.8.0` or greater
 
 ## Installation
 
@@ -30,13 +30,13 @@ First, add the dependency to `phpmentors/proxy-url-rewrite-bundle` into your `co
 Stable version:
 
 ```
-composer require phpmentors/proxy-url-rewrite-bundle "1.1.*"
+composer require phpmentors/proxy-url-rewrite-bundle "1.2.*"
 ```
 
 Development version:
 
 ```
-composer require phpmentors/proxy-url-rewrite-bundle "~1.2@dev"
+composer require phpmentors/proxy-url-rewrite-bundle "~1.3@dev"
 ```
 
 Second, add `PHPMentorsProxyURLRewriteBundle` into your bundles to register in `AppKernel::registerBundles()` as the following:
@@ -65,7 +65,7 @@ phpmentors_proxy_url_rewrite:
     proxy_urls:
         foo_bar:
             path: "!^.*!"
-            proxy_url: "/foo/bar"
+            proxy_url: "http://www.example.com/foo/bar"
 ```
 
 `app/config/config_dev.yml`:
@@ -98,7 +98,7 @@ If you find a bug or have a question, or want to request a feature, create an is
 
 ## Copyright
 
-Copyright (c) 2014-2015 KUBO Atsuhiro, All rights reserved.
+Copyright (c) 2014-2016 KUBO Atsuhiro, All rights reserved.
 
 ## License
 
